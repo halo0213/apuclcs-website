@@ -1,0 +1,75 @@
+/* V18 | A restrained live-awards stage, independent of the site's theme. */
+.v11-stage.v18-stage{
+ --stage-bg:#171716;--stage-ink:#F5F2EB;--stage-muted:#C8C3B8;--stage-line:#444139;
+ --v16-paper:#171716;--v16-line:#444139;--v16-ink:#F5F2EB;--v16-muted:#C8C3B8;--v16-panel:#242320;
+ position:relative;isolation:isolate;overflow:hidden;background:#171716;color:#F5F2EB;border:1px solid #3e3a32;border-radius:16px;padding:24px 24px 20px
+}
+html[data-clcs-theme="dark"] .v11-stage.v18-stage{
+ --stage-bg:#171716;--stage-ink:#F5F2EB;--stage-muted:#C8C3B8;--stage-line:#444139;
+ --v16-paper:#171716;--v16-line:#444139;--v16-ink:#F5F2EB;--v16-muted:#C8C3B8;--v16-panel:#242320;
+ background:#171716;color:#F5F2EB;border-color:#484237;padding:24px 24px 20px
+}
+.v18-stage>.v11-heading{position:relative;z-index:2;max-width:860px;margin-inline:auto;padding-bottom:16px;border-bottom:1px solid #d9b77826}
+.v18-stage .v11-heading :is(h2,h3){color:#F5F2EB!important;font-size:24px;letter-spacing:.06em}
+.v18-stage .v11-heading p,.v18-stage .v11-heading small,.v18-stage .v11-year{color:#C8C3B8}
+.v18-stage .v11-year select,.v18-stage .v16-period{color:#F5F2EB;background:#242320;border:1px solid #646053;border-radius:6px}
+.v18-stage .v16-stage-title>svg{background:transparent;padding:0;border:0;color:#D2B478;box-shadow:none;width:28px;height:28px}
+.v18-stage .v14-status,.v18-stage [role="alert"]{color:#E1D9CA}
+.v18-arena{max-width:860px;margin:0 auto;position:relative}
+.v18-performance{
+ position:relative;isolation:isolate;overflow:hidden;padding:16px 24px 0;border-bottom:1px solid #9B835C;
+ background:radial-gradient(ellipse 48% 36% at 50% 100%,#b49a6b29,transparent 100%),radial-gradient(ellipse at 50% 45%,#323029 0%,#171716 74%);
+}
+.v18-performance:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 20% at 50% 0%,#e8d6a22b,transparent 100%)}
+.v18-performance:after{content:"";position:absolute;z-index:-1;bottom:2px;left:0;right:0;height:7px;border-radius:50%;box-shadow:0 0 18px 4px #c6a87838;background:#c0a7701a;pointer-events:none}
+.v18-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;width:100%;max-width:780px;margin:0 auto}
+.v18-podium.count-1{grid-template-columns:minmax(0,240px);justify-content:center}
+.v18-podium.count-2{grid-template-columns:repeat(2,minmax(0,240px));justify-content:center}
+.v18-winner{
+ --metal:#B7BAB6;--metal-dark:#555752;--metal-tint:#b9c0b922;--base-bg:#292b29;--stand:48px;
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;position:relative;isolation:isolate;overflow:hidden;color:#F5F2EB;text-align:center;text-decoration:none;background:none;padding:40px 0 0;cursor:pointer;border:0;
+}
+.v18-winner.rank-1{--metal:#DEC18A;--metal-dark:#9D7D44;--metal-tint:#dec18a32;--base-bg:#3A3123;--stand:80px}
+.v18-winner.rank-3{--metal:#C79A7C;--metal-dark:#815A43;--metal-tint:#c79a7c20;--base-bg:#342A25;--stand:32px}
+.v18-winner:focus-visible{outline:2px solid var(--metal);outline-offset:-2px;border-radius:8px}
+.v18-winner:hover .v18-avatar{transform:translateY(-3px);box-shadow:0 0 32px var(--metal-tint),0 0 0 5px #ffffff08}
+.v18-spotlight{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 54% 100% at 50% 5%,var(--metal-tint),transparent 76%);opacity:.13;transition:opacity .25s ease}
+.v18-winner:hover .v18-spotlight,.v18-winner:focus-visible .v18-spotlight{opacity:1}
+.v18-spotlight::before{content:"";position:absolute;inset:0;clip-path:polygon(49% 0,51% 0,100% 100%,0 100%);background:linear-gradient(180deg,var(--metal-tint),var(--metal-tint) 30%,transparent 95%);filter:blur(8px);opacity:.9}
+.v18-spotlight::after{display:none}
+.v18-rank-tag{display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--metal);font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.04em;min-height:24px;margin-bottom:8px;border-bottom:1px solid var(--metal-dark);padding:0 6px 4px}
+.v18-rank-tag svg{width:16px;height:16px;flex-shrink:0}
+.v18-avatar{
+ width:76px;height:76px;position:relative;display:grid;place-items:center;border-radius:50%;border:2px solid var(--metal);background:radial-gradient(circle at 35% 25%,#48453d,#242320 80%);color:var(--metal);font-size:34px;line-height:1;box-shadow:0 0 24px var(--metal-tint),0 0 0 4px #ffffff08;transition:transform .2s,box-shadow .2s;margin-bottom:12px
+}
+.v18-winner.rank-1 .v18-avatar{width:92px;height:92px;font-size:42px;border-width:2px;box-shadow:0 0 32px var(--metal-tint),0 0 0 5px #dec18a0d}
+.v18-winner-name{font-size:20px;line-height:1.35;max-width:100%;font-weight:600;color:#F5F2EB;overflow-wrap:anywhere;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-content:center}
+.v18-tp{font-size:12px;color:#C8C3B8;line-height:1.4;white-space:nowrap}
+.v18-score{display:flex;align-items:baseline;justify-content:center;gap:3px;margin-top:12px;line-height:1;white-space:nowrap;color:var(--metal)}
+.v18-score strong{font-family:"CLCS Latin Web","Microsoft YaHei",system-ui,sans-serif!important;font-weight:700;font-size:35px;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.v18-winner.rank-1 .v18-score strong{font-size:42px}
+.v18-score>small{font-size:12px;color:#C8C3B8}.v18-pct{color:#C8C3B8;font-size:12px;margin-block:5px 16px}
+.v18-platform{
+ width:100%;position:relative;display:grid;place-items:center;min-height:var(--stand);background:linear-gradient(180deg, var(--base-bg),#20201e);border:1px solid var(--metal-dark);border-top:2px solid var(--metal);border-bottom:0;border-radius:4px 4px 0 0;box-shadow:inset 0 4px 0 #ffffff05,0 -4px 18px #0e0e0d33;color:var(--metal)
+}
+.v18-platform::before{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:var(--metal);opacity:.25}
+.v18-platform strong{font-family:"CLCS Latin Web",system-ui,sans-serif!important;font-weight:700;font-size:32px;line-height:1;letter-spacing:-.02em}
+.v18-winner.rank-1 .v18-platform strong{font-size:44px}
+.v18-arena .v18-tie-note{color:#BEB8AC;font-size:12px;text-align:center;margin:12px 0 0}
+.v18-stage .v11-action,.v18-stage .v16-all{background:transparent;border:1px solid #9d875f;color:#E9D8B5;min-height:42px;font-size:14px;text-decoration:none;border-radius:6px;display:flex;align-items:center;gap:8px;justify-content:center;max-width:240px;width:max-content;margin:16px auto 0;padding:8px 16px;cursor:pointer}
+.v18-stage .v11-action:hover,.v18-stage .v16-all:hover{border-color:#d2b478;background:#d2b47814;color:#F5F2EB}
+@media(max-width:650px){
+ .v11-stage.v18-stage,html[data-clcs-theme="dark"] .v11-stage.v18-stage{padding:16px 12px 16px;border-radius:12px}
+ .v18-stage>.v11-heading{padding-bottom:12px;gap:8px}.v18-stage .v11-heading :is(h2,h3){font-size:21px;letter-spacing:0}
+ .v18-stage .v16-stage-title>svg{width:20px;height:20px}.v18-stage .v16-period{font-size:11px}
+ .v18-performance{padding:12px 0 0}.v18-podium{gap:8px}
+ .v18-winner{--stand:36px;padding-top:25px}.v18-winner.rank-1{--stand:60px}.v18-winner.rank-3{--stand:24px}
+ .v18-rank-tag{font-size:10px;min-height:21px;padding-inline:3px;margin-bottom:8px}.v18-rank-tag svg{width:13px;height:13px}
+ .v18-avatar{width:52px;height:52px;font-size:24px;margin-bottom:8px}.v18-winner.rank-1 .v18-avatar{width:64px;height:64px;font-size:30px}
+ .v18-winner-name{font-size:15px}.v18-tp{font-size:10px}.v18-score{margin-top:8px}
+ .v18-score strong{font-size:25px}.v18-winner.rank-1 .v18-score strong{font-size:31px}.v18-score>small{font-size:10px}.v18-pct{font-size:10px;margin:4px 0 12px}
+ .v18-platform strong{font-size:23px}.v18-winner.rank-1 .v18-platform strong{font-size:34px}.v18-arena .v18-tie-note{font-size:11px}
+}
+@media(max-width:360px){.v18-stage .v16-stage-title>svg{display:none}.v18-tp{font-size:9px}.v18-winner-name{font-size:14px}.v18-winner.rank-1 .v18-score strong{font-size:28px}}
+@media(hover:none){.v18-spotlight{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.v18-avatar{transition:none}.v18-winner:hover .v18-avatar{transform:none}}

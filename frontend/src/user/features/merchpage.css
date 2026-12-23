@@ -1,0 +1,53 @@
+.merch-page{max-width:1200px;padding-block:32px 56px;color:var(--clcs-ink)}
+.merch-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px;padding:8px 0 20px;border-bottom:1px solid var(--clcs-line)}
+.merch-overline,.merch-detail-eyebrow{display:block;margin:0 0 8px;color:var(--clcs-gold);font-size:11px;letter-spacing:.17em;font-weight:700}
+.merch-heading h1{font-size:var(--clcs-title);line-height:1.2;margin:0 0 2px}
+.merch-heading-en{margin:0;color:var(--clcs-muted);font-size:14px}
+.merch-intro{margin:16px 0 0;font-size:15px;line-height:1.55}.merch-intro span{font-size:13px;color:var(--clcs-muted)}
+.merch-tools{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.merch-search{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--clcs-line);border-radius:12px;background:var(--neo-panel)}
+.merch-search input{flex:1;min-width:0;background:transparent;color:var(--clcs-ink);font-size:14px;outline:0}
+.merch-search button{display:grid;place-items:center;width:32px;height:32px}.merch-search:focus-within{border-color:var(--clcs-gold)}
+.merch-tools select{max-width:45%;height:48px;padding:0 14px;border:1px solid var(--clcs-line);border-radius:12px;background:var(--neo-panel);color:var(--clcs-ink);font-size:13px}
+.merch-categories{display:flex;gap:8px;overflow:auto;margin:0 0 16px;padding:2px 0;scrollbar-width:thin}
+.merch-categories button{flex:none;min-height:40px;padding:6px 14px;border:1px solid var(--clcs-line);border-radius:20px;background:var(--neo-panel);color:var(--clcs-ink);text-align:left;cursor:pointer}
+.merch-categories .active{background:var(--clcs-ink);border-color:var(--clcs-ink);color:var(--neo-panel)}
+.merch-categories .active small{color:inherit}
+.merch-results{margin-bottom:14px;font-size:14px;font-weight:700}.merch-results span{font-size:12px;font-weight:400;color:var(--clcs-muted)}
+.merch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.merch-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--neo-panel);border:1px solid var(--clcs-line);border-radius:16px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.merch-card:hover{transform:translateY(-3px);border-color:var(--neo-gold);box-shadow:0 12px 24px #1413110c}
+.merch-card-link{width:100%;display:flex;flex:1;flex-direction:column;min-width:0;text-align:left;color:inherit;cursor:pointer}
+.merch-card-photo{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/1;overflow:hidden;background:transparent}
+.merch-card-photo img{display:block;width:88%;height:88%;margin:auto;object-fit:contain;object-position:center}
+.merch-status{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:5px 9px;border:1px solid var(--clcs-line);border-radius:6px;background:var(--neo-panel);color:var(--clcs-ink);font-size:11px;line-height:1.3}
+.merch-status.available{border-color:var(--neo-jade);color:var(--neo-jade-text)}.merch-status.soldout{color:var(--clcs-muted)}
+.merch-card-photo .merch-status{position:absolute;left:12px;top:12px;box-shadow:0 2px 10px #00000012}
+.merch-card-info{display:flex;flex:1;flex-direction:column;gap:16px;width:100%;padding:16px}
+.merch-card-name h2{font-size:20px;line-height:1.3;margin:0;overflow-wrap:anywhere}.merch-card-name p{font-size:13px;line-height:1.35;margin:5px 0 0;color:var(--clcs-muted);overflow-wrap:anywhere}
+.merch-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.merch-card-bottom strong{font-size:17px;font-weight:700}
+.merch-open-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;background:var(--clcs-ink);color:var(--neo-panel);border-radius:50%}
+.merch-card>.cms-edit-button{margin:0 16px 16px}
+.merch-no-image{display:grid;justify-items:center;gap:8px;color:var(--clcs-muted);text-align:center}
+.merch-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;padding:32px;border:1px solid var(--clcs-line);border-radius:16px;background:var(--neo-panel);text-align:center}
+.merch-empty h2{font-size:24px}.merch-empty p{font-size:14px;color:var(--clcs-muted)}
+.merch-action{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:9px;background:var(--clcs-ink);color:var(--neo-panel);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.merch-product-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,1050px);max-width:none;max-height:min(92dvh,850px);padding:0;border:1px solid var(--clcs-line);border-radius:18px;background:var(--neo-panel);color:var(--clcs-ink);box-shadow:0 24px 80px #0004;overflow:auto}
+.merch-product-dialog::backdrop{background:#151515a8}
+.merch-product-dialog-inner{padding:20px clamp(16px,3vw,32px) 32px}
+.merch-product-actions{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:flex-end;min-height:64px;padding:8px clamp(16px,3vw,32px);background:var(--neo-panel);border-bottom:1px solid var(--clcs-line);box-shadow:0 5px 18px #1413110a}
+.merch-product-actions button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:8px;color:var(--clcs-ink);font-size:13px;cursor:pointer}
+.merch-product-actions button:hover{background:var(--neo-soft)}
+.merch-detail{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,48px)}
+.merch-detail-image{display:grid;place-items:center;min-width:0;align-self:start;background:transparent;overflow:hidden;aspect-ratio:1/1}
+.merch-detail-image img{display:block;width:90%;height:90%;max-height:560px;margin:auto;object-fit:contain;object-position:center}
+.merch-detail-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:12px 0}
+.merch-detail-copy h2{margin:6px 0 0;font-size:clamp(26px,2.7vw,34px);line-height:1.25;overflow-wrap:anywhere}
+.merch-detail-price{display:block;margin:12px 0 8px;font-size:clamp(24px,2.5vw,30px);font-weight:700}
+.merch-description{width:100%;padding:18px 0;border-top:1px solid var(--clcs-line);font-size:15px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-line}
+.merch-description p{margin:0 0 10px}.merch-description p:last-child{color:var(--clcs-muted);font-size:13px}
+.merch-detail-cta{width:100%;margin-top:auto}.merch-detail-cta .merch-action{width:100%}
+.merch-order-note{display:block;padding:12px 0;color:var(--clcs-muted);font-size:13px}
+@media(max-width:700px){.merch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.merch-card-info{padding:12px;gap:12px}.merch-card-name h2{font-size:17px}.merch-card-name p{font-size:11px}.merch-card-bottom strong{font-size:14px}.merch-open-icon{width:30px;height:30px}.merch-detail{grid-template-columns:1fr;gap:20px}.merch-detail-image{max-height:340px}.merch-product-dialog{max-height:94dvh;width:96vw}.merch-product-dialog-inner{padding:12px 16px 24px}.merch-detail-copy{padding:0}.merch-detail-copy h2{font-size:26px}}
+@media(max-width:500px){.merch-heading{align-items:flex-start;flex-direction:column}.merch-tools{gap:8px}.merch-tools select{max-width:46%;padding-inline:7px;font-size:11px}.merch-status{font-size:10px}.merch-card-photo .merch-status{left:8px;top:8px}.merch-card-info{padding:10px}.merch-card-name h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.merch-card{transition:none}}

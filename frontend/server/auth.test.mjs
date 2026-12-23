@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createAdminAuth} from './auth.mjs';
+const cfg={adminPassword:'学会-special-登录-2026'};
+const req=t=>({headers:{authorization:'Bearer '+t}});
+test('login supports Unicode passwords and issues revocable token',()=>{const a=createAdminAuth();const t=a.login(cfg.adminPassword,cfg);assert.match(t,/^[a-f0-9]{64}$/);assert(a.allowed(req(t),cfg));assert(!a.allowed(req(cfg.adminPassword),cfg));a.logout(req(t));assert(!a.allowed(req(t),cfg))});
+test('missing/short password, incorrect password, rate limit, expiry and password change',()=>{let time=0;const a=createAdminAuth({now:()=>time,ttl:100,limit:2,windowMs:50});assert.throws(()=>a.login('short',{adminPassword:'short'}),{status:503});assert.throws(()=>a.login('wrong',cfg),{status:401});assert.throws(()=>a.login('wrong',cfg),{status:401});assert.throws(()=>a.login(cfg.adminPassword,cfg),{status:429});time=51;const t=a.login(cfg.adminPassword,cfg);assert(a.allowed(req(t),cfg));assert(!a.allowed(req(t),{adminPassword:'different password'}));const t2=a.login(cfg.adminPassword,cfg);time=152;assert(!a.allowed(req(t2),cfg))});

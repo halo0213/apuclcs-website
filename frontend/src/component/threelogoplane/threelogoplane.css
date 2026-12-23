@@ -1,0 +1,13 @@
+.three-logo-mount {
+  width: 100%;
+  max-width: 420px;
+  height: 320px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: transparent;
+  cursor: grab;
+}
+
+.three-logo-mount canvas {
+  display: block;
+}

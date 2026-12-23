@@ -1,0 +1,83 @@
+.clcs-restored-about .clcs-advisor-section{height:auto!important;min-height:0!important;overflow:visible!important;padding:24px 16px 32px}
+.about-advisor-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);align-items:end;gap:24px;max-width:1080px;min-height:360px;margin:auto;padding:32px 40px 0;overflow:hidden;border:0;border-radius:22px;background:#eee5d6;color:#211d18}
+.about-advisor-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/advisor_bg.webp') center/cover;opacity:.16}
+.about-advisor-copy{position:relative;z-index:2;align-self:center;padding-bottom:32px;max-width:510px}
+.about-advisor-kicker,.about-overline{display:block;color:#80663e;font:600 12px/1.5 var(--clcs-latin-font, sans-serif);letter-spacing:.15em}
+.about-advisor-copy h2{font-size:clamp(30px,3.5vw,44px);line-height:1.2;margin:16px 0 8px;color:#191919}
+.about-advisor-role{font-size:14px;color:#615f5a;margin:0}
+.about-advisor-copy blockquote{position:relative;margin:28px 0 0;padding:16px 0 0 20px;border-left:2px solid #b49a6b;font-size:clamp(18px,2vw,23px);line-height:1.7;letter-spacing:.025em;color:#33302a}
+.about-advisor-portrait{position:relative;z-index:1;display:flex;align-items:end;justify-content:center;height:360px;min-width:0;overflow:hidden}
+.about-advisor-portrait img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
+.about-advisor-seal{position:absolute;right:20px;top:20px;display:grid;place-items:center;width:32px;height:32px;background:#9d251e;color:#fff;font-size:19px;border-radius:2px}
+.about-advisor-card.is-mirrored .about-advisor-copy{order:2}
+.about-committee{padding:32px clamp(16px,3vw,40px) 48px;background-position:center;background-size:cover;color:#191919}
+.about-committee-header{text-align:center;margin:0 auto 28px}
+.about-committee-header h2{font-size:clamp(28px,3vw,36px);line-height:1.3;margin:8px 0 0}
+.about-committee-header p{margin:0;color:#80663e;font-size:14px}
+.about-committee-header small{display:block;margin-top:8px;color:#615f5a;font-size:13px}
+.about-committee-groups{max-width:1040px;margin:auto;display:grid;gap:32px}
+.about-committee-group{border-top:1px solid #dcd8d0;padding-top:18px}
+.about-committee-group h3{font-size:21px;margin:0 0 18px;font-weight:600}
+.about-committee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:16px;align-items:start}
+.about-committee-person{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:14px 8px 16px;background:#fff;border:1px solid #e4ded2;border-radius:12px}
+.about-committee-portrait{width:104px;height:104px;display:grid;place-items:center;overflow:hidden;background:#eeebe4;border:1px solid #dcd8d0;border-radius:50%}
+.about-committee-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.about-committee-role{margin:12px 0 5px;color:#80663e;font-size:12px;line-height:1.35}
+.about-committee-person strong{font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.about-committee-person small{margin-top:3px;font-size:11px;color:#615f5a;overflow-wrap:anywhere}
+
+/* Full-width stories are open sections; the existing embeds and photos are the surfaces. */
+.clcs-restored-about{background:var(--clcs-paper)}
+.clcs-restored-about :is(.clcs-legacy-hero,#committee,.clcs-about-information,.clcs-legacy-social){position:relative;width:min(calc(100% - 32px),1100px);max-width:1100px;margin:clamp(28px,5vw,64px) auto;box-sizing:border-box;border:0!important;border-radius:0;background:transparent!important;color:var(--clcs-ink);box-shadow:none!important}
+.clcs-restored-about .clcs-legacy-hero{overflow:visible}
+.clcs-restored-about .clcs-legacy-hero .about-hero{border-radius:22px;overflow:hidden}
+.clcs-restored-about .about-advisor-card{background:transparent;border:0;border-radius:0;overflow:visible}
+.clcs-restored-about .about-advisor-card:before{opacity:.08}
+.clcs-restored-about .about-advisor-edit{position:absolute;z-index:4;right:64px;top:20px}
+@media(max-width:700px){.clcs-restored-about .about-advisor-edit{right:20px;top:8px}}
+.clcs-restored-about #committee .dragon-roster{background:transparent;border:0}
+.clcs-restored-about .clcs-about-information{border-block:1px solid var(--clcs-line)!important}
+.clcs-restored-about .clcs-about-information .clcs-page{width:100%;max-width:none;margin:0;padding:clamp(30px,5vw,54px) clamp(20px,4vw,44px);background:transparent;color:var(--clcs-ink)}
+.clcs-restored-about .clcs-about-information:after{content:"文";position:absolute;right:24px;top:24px;width:38px;height:38px;display:grid;place-items:center;border:2px solid #914832;border-radius:5px;color:#914832;transform:rotate(-7deg);pointer-events:none}
+.clcs-restored-about .clcs-legacy-social{overflow:hidden;border-radius:22px;background:transparent!important}
+.clcs-restored-about .clcs-legacy-social>div{width:100%;border:0!important;border-radius:22px;overflow:hidden;box-sizing:border-box}
+.clcs-restored-about .clcs-legacy-social iframe{max-width:100%;border:0;border-radius:16px}
+.clcs-restored-about .clcs-legacy-social .instagram-media{max-width:100%!important;min-width:0!important}
+.clcs-restored-about .snap-section:has(iframe[title="CLCS Map Location"]){padding:20px 16px 32px;background:var(--clcs-paper)}
+.clcs-restored-about .snap-section:has(iframe[title="CLCS Map Location"])>section{max-width:1080px;margin:auto;overflow:hidden;border-radius:18px}
+.clcs-restored-about iframe[title="CLCS Map Location"]{box-shadow:none}
+@media(hover:hover) and (pointer:fine){.clcs-restored-about :is(.clcs-legacy-hero,.clcs-advisor-section,#committee,.clcs-about-information,.clcs-legacy-social):hover{outline:2px solid #c09b59;outline-offset:4px;border-radius:22px}}
+@media(max-width:700px){
+ .clcs-restored-about .clcs-advisor-section{padding:16px 12px 24px}
+ .about-advisor-card{grid-template-columns:1fr;gap:0;min-height:0;padding:24px 24px 0}
+ .about-advisor-copy{padding-bottom:12px}
+ .about-advisor-copy blockquote{margin-top:18px;font-size:17px}
+ .about-advisor-portrait{height:270px}
+ .clcs-restored-about :is(.clcs-legacy-hero,#committee,.clcs-about-information,.clcs-legacy-social){width:calc(100% - 24px);margin:30px auto}
+ .clcs-restored-about .clcs-legacy-social>div{padding:20px 10px!important}
+}
+/* The advisor's ink stays readable on the deep palette. */
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-card{background:#3b3028;color:#f6ead8;border-radius:22px;overflow:hidden}
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-card:before{opacity:.08}
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-kicker{color:#e1c594}
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-copy :is(h2,.about-advisor-role,blockquote){color:#f7ead7}
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-role{color:#dfcfbb}
+html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-copy blockquote{border-color:#c8a46b}
+.about-advisor-mobile-heading,.about-advisor-vertical-name,.about-advisor-mobile-role{display:none}
+@media(max-width:700px){
+ .clcs-restored-about .about-advisor-card,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-card{display:block;position:relative;width:min(100%,450px);min-height:0;aspect-ratio:941/1672;overflow:hidden;padding:0;margin:auto;border:0;border-radius:22px;background:#f9f9f6 url('/Advisor_mobile.png') center/100% 100% no-repeat;color:#25211d}
+ .clcs-restored-about .about-advisor-card:before{display:none}
+ .clcs-restored-about .about-advisor-copy{position:absolute;top:4%;left:7%;right:7%;padding:0;max-width:none;text-align:center;color:#292521}
+ .clcs-restored-about .about-advisor-kicker,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-kicker{color:#5e5650;letter-spacing:.3em;font-size:11px}
+ .clcs-restored-about .about-advisor-desktop-name,.clcs-restored-about .about-advisor-role{display:none}
+ .clcs-restored-about .about-advisor-mobile-heading,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-mobile-heading{display:block;margin:15px 0 12px;font-size:clamp(30px,8vw,39px);color:#211f1d}
+ .clcs-restored-about .about-advisor-copy blockquote,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-copy blockquote{border:0;margin:0 auto;padding:0;max-width:320px;color:#413c35;font-size:clamp(14px,3.65vw,17px);line-height:1.85;letter-spacing:.03em}
+ .clcs-restored-about .about-advisor-portrait{position:absolute;left:18%;right:7%;top:40%;height:43%;overflow:visible;align-items:flex-end;justify-content:center}
+ .clcs-restored-about .about-advisor-portrait img{width:100%;height:100%;max-width:none;object-fit:contain;object-position:bottom center}
+ .clcs-restored-about .about-advisor-vertical-name{display:block;position:absolute;z-index:2;left:-13%;top:-12%;writing-mode:vertical-rl;font-size:clamp(26px,7vw,34px);line-height:1.1;color:#24221f}
+ .clcs-restored-about .about-advisor-mobile-role{display:block;position:absolute;left:8%;right:8%;bottom:6%;margin:0;text-align:center;font-size:clamp(12px,3.2vw,15px);color:#4b463e}
+ .clcs-restored-about .about-advisor-seal{left:25%;top:53%;right:auto;width:25px;height:25px;opacity:.55}
+ .clcs-restored-about .about-advisor-edit{top:auto;bottom:16px;right:16px}
+}
+
+@media(min-width:701px){.clcs-restored-about .about-advisor-card,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-card{border-radius:20px;overflow:hidden;background:#ded2bc;color:#241f19}.clcs-restored-about .about-advisor-card:before{opacity:.07}.clcs-restored-about .about-advisor-copy :is(h2,.about-advisor-role,blockquote),html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-copy :is(h2,.about-advisor-role,blockquote){color:#241f19}.clcs-restored-about .about-advisor-kicker,html[data-clcs-theme="dark"] .clcs-restored-about .about-advisor-kicker{color:#624925}}

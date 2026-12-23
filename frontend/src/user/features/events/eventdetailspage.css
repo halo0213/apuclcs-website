@@ -1,0 +1,1948 @@
+.event-details-page {
+  width: 100%;
+
+  background-color: white;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+/* Desktop / iPad: photo fills the whole screen */
+.details-hero {
+  width: 100%;
+}
+
+.details-hero-card {
+  position: relative;
+
+  width: 100%;
+  height: calc(100vh - var(--nav-h, 0px));
+  height: calc(100svh - var(--nav-h, 0px));
+
+  background-color: #222;
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+.details-hero-names {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  margin: 0;
+  padding: 60px 48px 56px;
+  box-sizing: border-box;
+  text-align: left;
+
+  color: white;
+}
+
+.details-hero-name-zh {
+  margin: 0 0 14px;
+  font-size: clamp(72px, 9vw, 140px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.details-hero-name-en {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.details-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.4) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.details-hero-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+
+  padding: 60px 70px 50px;
+  box-sizing: border-box;
+
+  color: white;
+}
+
+.details-tag {
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+
+  font-size: 11px;
+  letter-spacing: 1px;
+
+  margin-bottom: 16px;
+}
+
+.details-title {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  margin: 0 0 16px;
+
+  max-width: 700px;
+}
+
+.details-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+
+  margin-bottom: 16px;
+}
+
+/* Top-right corner of the hero photo, above both the photo and its
+   dark gradient overlay. */
+.details-status {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  z-index: 1;
+
+  display: inline-block;
+
+  padding: 8px 20px;
+
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.details-status.is-ongoing {
+  background-color: #e53935;
+  color: white;
+}
+
+.details-status.is-ended {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(4px);
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+.details-section {
+  margin-bottom: 60px;
+}
+
+.details-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+
+  margin: 0 0 20px;
+}
+
+.details-section-title .en {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+
+  margin-left: 8px;
+}
+
+.details-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #444;
+
+  max-width: 760px;
+
+  margin: 0;
+}
+
+
+/* =========================
+   POSTER / LOGO / SLOGAN
+========================= */
+
+/* Exactly one screen (below the navbar): description on top, poster + logo fill the rest */
+.details-intro {
+  display: flex;
+  flex-direction: column;
+
+  height: calc(100vh - var(--nav-h, 0px));
+  height: calc(100svh - var(--nav-h, 0px));
+
+  /* Full-bleed: the backdrop spans the whole screen width, while the
+     side padding keeps the content itself within a 1040px column. */
+  width: 100%;
+  margin: 0;
+  padding: 40px max(24px, calc((100% - 1040px) / 2 + 24px));
+  box-sizing: border-box;
+
+  /* Backdrop for the whole section - swapped for narrower/orientation-specific
+     crops further down (tablet, then phone). */
+  background-image: url("../../../assets/img/background/event_detais_page/event_background_web.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Everything in here was styled for a plain white page - lift the text so it
+   still reads over the new dark backdrop. Scoped to .details-intro only -
+   this used to be a bare .details-section-title rule, which leaked the same
+   near-white color onto the highlights/sponsors/banner titles further down
+   the (white) page and made them nearly invisible. */
+.details-intro .details-section-title {
+  color: #f5f5f5;
+}
+
+.details-intro .details-section-title .en {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.details-desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.details-asset-card span {
+  color: #eee;
+}
+
+.details-intro-desc {
+  flex: none;
+  margin-bottom: 28px;
+}
+
+.details-assets {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  gap: 24px;
+}
+
+.details-asset-card {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.details-asset-card img,
+.details-asset-placeholder {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+
+  border-radius: 0;
+
+  object-fit: contain;
+}
+
+.details-asset-placeholder {
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #e4e4e4 10px, #e4e4e4 20px);
+
+  border: 1.5px dashed #bbb;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #999;
+  font-size: 13px;
+}
+
+/* Poster card, framed to the site's fixed poster spec (1080x1350, 4:5) no
+   matter what size the uploaded artwork actually is - object-fit: contain on
+   the image (postercard.css) letterboxes rather than crops if a poster
+   doesn't match. flex: 1 + min-height: 0 lets it fill the card's height, with
+   the width following from aspect-ratio; the 70% cap (shrunk from 88%, to
+   leave the description above more room) plus centering below keeps it
+   noticeably smaller than the full row, like the logo card. No overflow:
+   hidden here - the float animation moves the card a little above/below this
+   box, and clipping the container would crop that motion off. */
+.details-poster-card .poster-card-wrap {
+  flex: none;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  height: 70%;
+  max-width: 100%;
+  aspect-ratio: 1080 / 1350;
+}
+
+.details-poster-card {
+  justify-content: center;
+}
+
+.details-logo-card {
+  justify-content: center;
+  /* Extra padding only at the bottom biases the centered logo/label/slogan
+     block upward within the card, leaving more breathing room below it. */
+  padding-bottom: 48px;
+}
+
+.details-slogan-placeholder {
+  width: 60%;
+  height: 44px;
+  flex: none;
+  /* A bit more room between the logo label and the slogan itself, on top of
+     the card's own 10px gap. */
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #e4e4e4 10px, #e4e4e4 20px);
+  border: 1.5px dashed #bbb;
+  box-sizing: border-box;
+
+  color: #999;
+  font-size: 13px;
+}
+
+.details-logo-card .three-logo-mount {
+  flex: none;
+  /* *0.8 to shrink it down to match the poster's reduced size. */
+  width: min(100%, calc((100svh - var(--nav-h, 0px) - 320px) * 0.8));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.details-asset-card span {
+  font-size: 13px;
+  color: #555;
+}
+
+
+/* =========================
+   ONE-SCREEN BLOCKS
+========================= */
+
+/* Highlights, and banner + name list, each fill exactly one screen below the navbar */
+.details-screen {
+  box-sizing: border-box;
+  height: calc(100vh - var(--nav-h, 0px));
+  height: calc(100svh - var(--nav-h, 0px));
+  overflow: hidden;
+  padding: 24px 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Phone: content can be taller than a screen - grow instead of clipping */
+@media (max-width: 767px) {
+  .details-screen {
+    height: auto;
+    min-height: calc(100svh - var(--nav-h, 0px));
+    overflow: visible;
+  }
+}
+
+.details-screen > :last-child {
+  margin-bottom: 0;
+}
+
+/* .details-banner-screen is full-bleed (nothing on the page constrains its
+   width any more - .details-body, which used to, is gone now that
+   Sponsors below was the last thing still inside it) and hosts the stage
+   as an absolutely-positioned layer filling it exactly. */
+.details-banner-screen {
+  position: relative;
+}
+
+/* Previously this was sized to match the artwork's exact pixel ratio via a
+   width formula (max(100%, screen-height × ratio)), so background-size
+   could just be 100% 100% with the percentages below being literal image
+   coordinates. That still left a gap on some screens - the calc it relied
+   on (100svh minus the navbar height minus this screen's own padding) only
+   approximates the box's real content height, and any mismatch there
+   (rounding, the navbar height var not yet being set on first paint, etc.)
+   was enough to undersize the stage.
+
+   `position: absolute; inset: 0` + `background-size: cover` instead fills
+   the screen exactly by construction - the browser does the cover math
+   itself, nothing here can leave it short. The tradeoff: cover crops the
+   image around a single anchor point rather than showing it in full, so
+   background-position is set to the signboard's own center (measured off
+   each crop) instead of the image's geometric center - cropping then eats
+   into the surrounding street scene symmetrically before it ever reaches
+   the blank paper the photo sits in. */
+.details-banner-stage {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../../../assets/img/background/event_detais_page/event_background_commitee.png");
+  background-size: cover;
+  background-position: 50% 49.5%;
+  background-repeat: no-repeat;
+}
+
+
+/* =========================
+   MAIN BANNER PHOTO
+========================= */
+
+/* Positioned to land inside the blank signboard the backdrop was drawn
+   with (measured directly off the source PNG: the paper spans roughly
+   x 28.5%-71.5%, y 31.7%-67.3% of the image). */
+.details-banner {
+  position: absolute;
+  left: 28.5%;
+  top: 31.7%;
+  width: 42.9%;
+  height: 35.6%;
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  background-color: #ddd;
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  align-items: flex-end;
+}
+
+.details-banner-placeholder {
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #e4e4e4 10px, #e4e4e4 20px);
+}
+
+.details-banner-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+}
+
+.details-banner-text {
+  position: relative;
+  z-index: 1;
+
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+
+  padding: 24px;
+}
+
+
+/* =========================
+   COMMITTEE GROUPS (on the floor)
+========================= */
+
+/* Section title - desktop: vertical, in the strip left of the signboard
+   (same type treatment as .details-sponsors-title). */
+.details-committee-title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+
+  margin: 0;
+  padding: 0 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.details-committee-title-zh {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  font-family: "MaShanZheng", "LXGW WenKai TC", cursive;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+  /* Heavier shadow than the sponsors title - this sits over the busy
+     lantern/shopfront side of the street scene, not open sky. */
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.details-committee-title-en {
+  writing-mode: vertical-rl;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Desktop / tablet: a plain, flat scrolling list beside (or under) the
+   signboard. Phone (media query at the bottom) additionally lays it down
+   on the street - see the comment there. Positions are % of the stage,
+   measured per crop. Desktop: right of the signboard. */
+.details-committee {
+  --floor-tilt: 0deg;
+
+  position: absolute;
+  left: 79%;
+  right: 3%;
+  top: 28%;
+  bottom: 8%;
+}
+
+.details-committee-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* rotateX (phone only) foreshortens the list vertically by cos(tilt),
+     so it needs extra height to still reach the top of the box once
+     tilted; at 0deg this is just 100%. */
+  height: calc(100% / cos(var(--floor-tilt)));
+
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  overflow-y: auto;
+  /* No overscroll containment: once the list hits either end the
+     swipe/wheel must carry on into the page's own scroll instead of
+     trapping the user here. */
+  scrollbar-width: none;
+
+  transform-origin: 50% 100%;
+  transform: rotateX(var(--floor-tilt));
+
+  /* Soft fade at both ends instead of a hard cut-off while scrolling. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.details-committee-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* No tiles - just the names written straight onto the scene, legible
+   through a heavy soft shadow. Idle names sit back (dimmer, smaller);
+   the selected one steps forward: a red diamond "seal" spins in on its
+   left, the name brightens to warm gold and nudges right, and a red ink
+   brush stroke sweeps in underneath from left to right. */
+.details-committee-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+
+  width: 100%;
+  padding: 8px 8px 12px 26px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+
+  color: rgba(246, 234, 216, 0.7);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 2px 12px rgba(0, 0, 0, 0.75);
+
+  transition:
+    color 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Seal marker */
+.details-committee-item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+
+  background: #c0392b;
+  box-shadow: 0 0 10px rgba(192, 57, 43, 0.8);
+
+  transform: rotate(-135deg) scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Brush stroke - uneven thickness/rounding so it reads as ink, not a rule */
+.details-committee-item::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 12%;
+  bottom: 4px;
+  height: 4px;
+
+  background: linear-gradient(90deg, #a3302a 0%, #c0392b 55%, rgba(192, 57, 43, 0) 100%);
+  border-radius: 2px 50% 50% 4px / 3px 60% 40% 3px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.details-committee-item .zh {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+
+  transition: letter-spacing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.details-committee-item .en {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.details-committee-item:hover {
+  color: rgba(246, 234, 216, 0.95);
+}
+
+.details-committee-item:focus-visible {
+  outline: 1px dashed rgba(246, 234, 216, 0.6);
+  outline-offset: -2px;
+}
+
+.details-committee-item.is-active {
+  color: #f3d9a4;
+  transform: translateX(6px);
+}
+
+.details-committee-item.is-active::before {
+  transform: rotate(45deg) scale(1);
+}
+
+.details-committee-item.is-active::after {
+  transform: scaleX(1);
+}
+
+.details-committee-item.is-active .zh {
+  letter-spacing: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-committee-item,
+  .details-committee-item::before,
+  .details-committee-item::after,
+  .details-committee-item .zh {
+    transition: none;
+  }
+}
+
+
+/* =========================
+   COMMITTEE MEMBERS POPUP
+========================= */
+
+/* Portalled to <body>, so it's styled standalone (no page ancestors). */
+.committee-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  background: rgba(20, 12, 6, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+
+  animation: committee-popup-fade 0.3s ease both;
+}
+
+/* A sheet of aged paper with a thin inner rule and a red lacquer band
+   along the top - same palette as the signboard and banners behind. */
+.committee-popup {
+  position: relative;
+  box-sizing: border-box;
+  width: min(440px, 100%);
+  max-height: min(78vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 36px 32px 28px;
+  border-radius: 10px;
+  border-top: 6px solid #a3302a;
+
+  background:
+    radial-gradient(ellipse at top, rgba(255, 255, 255, 0.5), transparent 60%),
+    #f3e7d3;
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 80, 40, 0.25),
+    inset 0 0 0 7px #f3e7d3,
+    inset 0 0 0 8px rgba(120, 80, 40, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+
+  color: #3b2a1d;
+
+  animation: committee-popup-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.committee-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  font-size: 24px;
+  line-height: 1;
+  color: #7a5a3f;
+
+  transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
+}
+
+.committee-popup-close:hover {
+  background: rgba(163, 48, 42, 0.12);
+  color: #a3302a;
+  transform: rotate(90deg);
+}
+
+.committee-popup-title {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(120, 80, 40, 0.25);
+
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.committee-popup-title .zh {
+  font-family: "MaShanZheng", "LXGW WenKai TC", cursive;
+  font-size: 34px;
+  letter-spacing: 4px;
+  color: #a3302a;
+}
+
+.committee-popup-title .en {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a6a50;
+}
+
+.committee-popup-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Name on the left, position on the right, joined by a dotted leader;
+   rows ink in one after another (--i is each row's index). */
+.committee-popup-member {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+
+  animation: committee-popup-row 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.05s);
+}
+
+.committee-popup-member::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted rgba(120, 80, 40, 0.4);
+  transform: translateY(-4px);
+}
+
+.committee-popup-name {
+  order: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.committee-popup-role {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #a3302a;
+  white-space: nowrap;
+}
+
+.committee-popup-role small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a6a50;
+}
+
+@keyframes committee-popup-fade {
+  from { opacity: 0; }
+}
+
+@keyframes committee-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@keyframes committee-popup-row {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .committee-popup-backdrop,
+  .committee-popup,
+  .committee-popup-member {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .committee-popup {
+    padding: 32px 22px 22px;
+  }
+
+  .committee-popup-title .zh {
+    font-size: 28px;
+  }
+}
+
+
+/* =========================
+   HIGHLIGHTS GALLERY
+========================= */
+
+/* This screen (and its section) stretch instead of centering, so the wall
+   below can claim every pixel of space left under the title.
+
+   Its backdrop is a designed bridge between the screen above (About Event's
+   dark, warm-lit room - #443020 measured off that photo's bottom edge) and
+   the screen below (the signboard artwork's pale, sun-lit sky - #b79d8b
+   measured off its top edge): a gradient running between those two exact
+   colors, with the site's own ink-mountain silhouette (the same art used in
+   the navbar) laid over the lower half in multiply, so a hint of hills
+   settles into the gradient right where it turns pale - echoing the street
+   scene about to appear next instead of just fading to a flat colour. */
+.details-highlights-screen {
+  justify-content: stretch;
+
+  background-image:
+    url("/navibar-bg.webp"),
+    linear-gradient(
+      to bottom,
+      #362617 0%,
+      #644f3a 32%,
+      #93806a 66%,
+      #b79d8b 100%
+    );
+  background-repeat: no-repeat, no-repeat;
+  background-position: bottom center, center;
+  background-size: 170% auto, cover;
+  background-blend-mode: multiply, normal;
+}
+
+/* Title in a narrow column on the left, photo wall filling every remaining
+   pixel to the right - top, right and bottom edges flush with the screen. */
+.details-highlights-section {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.details-highlights-title {
+  flex: none;
+  margin: 0;
+  padding: 0 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* White + a soft dark shadow (rather than the plain dark #222 used
+   elsewhere) because the title now sits over a gradient that runs from
+   near-black at the top to pale beige at the bottom - a single flat color
+   can't stay legible across that whole range, but white with a shadow does. */
+.details-highlights-zh {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  font-family: "MaShanZheng", "LXGW WenKai TC", cursive;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.details-highlights-en {
+  writing-mode: vertical-rl;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* A photo wall: a fixed column count (not auto-fill) so every column is
+   guaranteed to hold a tile - auto-fill was cutting as many 180px columns
+   as the wide space allowed (often 10+), and with only a handful of photos
+   most of those columns sat empty, leaving the right side blank. Fixed
+   columns + `grid-auto-rows: 1fr` instead split the container's exact
+   width/height evenly across however many rows the photo count needs, so
+   the wall always fills edge to edge whatever the count. Each photo crops
+   to its tile via object-fit: cover, so any source size or aspect ratio
+   works without leaving gaps. */
+.details-gallery {
+  flex: 1;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 8px;
+
+  overflow: hidden;
+}
+
+.details-gallery-item {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.details-gallery-item img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+}
+
+.details-gallery-placeholder {
+  width: 100%;
+  height: 100%;
+
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #e4e4e4 10px, #e4e4e4 20px);
+}
+
+/* Tablet: fewer, wider columns than the 4 used on desktop. Placed after the
+   rules above (not in the earlier @media block) so it actually wins the
+   cascade - same-specificity mobile rules that appear *before* their base
+   rule in the file lose to that base rule, which was silently breaking
+   these overrides before. */
+@media (max-width: 1080px) {
+  .details-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* The highlights wall is always exactly enough tiles to fill one screen,
+     so - unlike the other screens above, which grow on phones - it keeps
+     the fixed height + crop. */
+  .details-screen.details-highlights-screen {
+    height: calc(100vh - var(--nav-h, 0px));
+    height: calc(100svh - var(--nav-h, 0px));
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .details-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  /* Narrower title column on phones, so the wall keeps most of the width. */
+  .details-highlights-title {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .details-highlights-zh {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .details-highlights-en {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================
+   SPONSORS
+========================= */
+
+/* Full-bleed backdrop (a sibling of the page root, same treatment as
+   Highlights/the banner screen) - a merchant-street scene, thematically
+   matching "赞助商" (sponsors/merchants). Same left-title / right-content
+   layout as Highlights, but since the backdrop is now a busy photo instead
+   of a flat white page, title/select/thanks all switch to light text (see
+   .details-sponsors-overlay below) instead of the plain dark colors that
+   worked on white. */
+.details-sponsors-screen {
+  position: relative;
+  justify-content: stretch;
+  padding: 20px 0 12px;
+
+  background-image: url("../../../assets/img/background/event_detais_page/event_background_sponsor.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dark gradient (heavier at the edges, where the title and select/thanks
+   text sit) so the light text stays readable over the photo's busy detail,
+   without flattening the street scene in the middle. */
+.details-sponsors-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.2) 22%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.2) 78%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+/* Sits in the open sky at the top of the backdrop photo (see the screenshot
+   this was requested from - that strip of sky/clouds above the street).
+   In normal flow (not floating over the card), so the card below only ever
+   gets the height that's actually left and can't run up underneath it. */
+.details-sponsors-header {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.details-sponsors-intro {
+  margin: 0;
+
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.details-sponsors-intro .en {
+  display: block;
+  margin-top: 6px;
+
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.details-sponsors-section {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-height: 0;
+
+  /* Three columns: title | card | empty mirror of the title column. The
+     two outer columns share the leftover space equally, so the card is
+     centred on the whole screen rather than on the space beside the
+     title. Column 1 never shrinks below the title's own width, so on
+     narrow screens the card simply takes whatever is left. */
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 808px) 1fr;
+  align-items: stretch;
+}
+
+.details-sponsors-title {
+  justify-self: start;
+  margin: 0;
+  padding: 0 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.details-sponsors-zh {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  font-family: "MaShanZheng", "LXGW WenKai TC", cursive;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.details-sponsors-en {
+  writing-mode: vertical-rl;
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Right side: tier select on top, "特别鸣谢" underneath it, then the
+   logo tiles for whichever tier is selected - all centered in the
+   remaining space next to the title column. */
+.details-sponsors-main {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 16px;
+  box-sizing: border-box;
+
+  /* The logo size is worked out from this box's own width/height (cqw/cqh
+     below), so the card always fits whatever space the screen leaves it -
+     no overflow on short screens like a landscape iPad. */
+  container-type: size;
+}
+
+/* A plaque/scroll card, borrowing the backdrop's own visual language - the
+   photo is full of hanging shop signs and framed signboards, so the
+   select/thanks/logos live inside one too, instead of floating loose over
+   a busy street scene. Parchment tone + a translucent blur (so the photo
+   still shows through a little) + corner brackets echoing the little
+   corner motifs on the signboard artwork used elsewhere on this page. */
+.details-sponsors-card {
+  position: relative;
+
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px 28px 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.details-sponsors-card-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid #fff;
+  opacity: 0.55;
+}
+
+.details-sponsors-card-corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.details-sponsors-card-corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.details-sponsors-card-corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.details-sponsors-card-corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* Tier switcher - the current tier is a plain heading at the top of the card
+   (no pill around it); the previous/next tiers sit either side of it as
+   small clickable labels, so every tier is visible at a glance. */
+.details-sponsors-tier-slider {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.details-sponsors-tier-label {
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.details-sponsors-tier-label .zh {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.details-sponsors-tier-label .en {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.details-sponsors-tier-side {
+  padding: 4px 2px;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.details-sponsors-tier-side.prev { justify-self: start; }
+.details-sponsors-tier-side.next { justify-self: end; }
+
+.details-sponsors-tier-side .zh {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details-sponsors-tier-side .arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.details-sponsors-tier-side:hover {
+  color: #fff;
+}
+
+/* Warm brown instead of the plain gray used elsewhere - the card is a
+   parchment/wood plaque now, not a plain white section. */
+.details-sponsors-thanks {
+  margin: 0;
+
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.details-sponsors-thanks .en {
+  margin-left: 6px;
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* One page of logos, 3 per row, --sponsor-rows rows (set from the TSX:
+   3 on desktop / tablet portrait, 2 on phone / tablet landscape).
+
+   Tile size = the largest square that still fits, capped at 180px:
+     across: (container width - card/main padding - 2 gaps) / 3
+     down:   (container height - everything that isn't a logo row
+              - row gaps) / rows - the name under each logo
+   --sp-chrome-y is that "everything else" (main + card padding, the
+   特别鸣谢 line, the pager, the gaps between them); --sp-name-h is one
+   name block plus its gap to the logo. */
+.details-sponsors {
+  --sp-gap-x: 32px;
+  --sp-gap-y: 16px;
+  --sp-name-h: 45px;
+  --sp-name-min: 96px;
+  --sp-chrome-x: 92px;
+  --sp-chrome-y: 160px;
+  --sp-tile: min(
+    180px,
+    (100cqw - var(--sp-chrome-x) - 2 * var(--sp-gap-x)) / 3,
+    (100cqh - var(--sp-chrome-y) - (var(--sponsor-rows, 3) - 1) * var(--sp-gap-y))
+      / var(--sponsor-rows, 3) - var(--sp-name-h)
+  );
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  /* A column is never narrower than --sp-name-min, so on short screens
+     (small logos) the names underneath still fit instead of truncating. */
+  --sp-col: max(var(--sp-tile), var(--sp-name-min));
+
+  /* Always a full 3-wide row, so the card keeps the same width on every
+     page and tier, even ones with only one or two logos. */
+  width: calc(3 * var(--sp-col) + 2 * var(--sp-gap-x));
+  gap: var(--sp-gap-y) var(--sp-gap-x);
+}
+
+/* One sponsor: logo tile with its name underneath. */
+.details-sponsor-item {
+  flex: 0 0 var(--sp-col);
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.details-sponsor-tile {
+  width: var(--sp-tile);
+  aspect-ratio: 1 / 1;
+
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #e4e4e4 10px, #e4e4e4 20px);
+  border: 1.5px dashed #bbb;
+  box-sizing: border-box;
+  /* Lifts the tile off the sponsors screen's photo backdrop. */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #999;
+  font-size: 12px;
+}
+
+/* Single line each (ellipsis if too long), so a long name can't add a
+   line and push the page past the height the tile size was worked out for. */
+.details-sponsor-name {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.details-sponsor-name .en {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* Page/tier switch animation: each logo grows in from small (staggered a
+   little by its position, --i, set in the TSX), and on the way out they
+   all shrink from normal size down to small together. The exit length
+   must match SPONSOR_EXIT_MS in the TSX. */
+@keyframes sponsorLogoIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sponsorLogoOut {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.5); opacity: 0; }
+}
+
+.details-sponsor-item {
+  animation: sponsorLogoIn 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.details-sponsors.is-leaving .details-sponsor-item {
+  animation: sponsorLogoOut 0.35s ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-sponsor-item,
+  .details-sponsors.is-leaving .details-sponsor-item {
+    animation: none;
+  }
+}
+
+/* Previous / page count / next, under the logos - only rendered when a
+   tier has more logos than fit on one page. */
+.details-sponsors-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.details-sponsors-pager button {
+  padding: 6px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.details-sponsors-pager button .en {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.details-sponsors-pager button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.details-sponsors-pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.details-sponsors-pager-count {
+  min-width: 44px;
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================
+   NOT FOUND
+========================= */
+
+.event-details-notfound {
+  padding: 120px 24px;
+
+  text-align: center;
+}
+
+.event-details-back {
+  display: inline-block;
+
+  margin-top: 16px;
+
+  color: #8b1a1a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+/* Tablet: swap the section's backdrop for the crop made for that size -
+   horizontal (landscape) by default, vertical (portrait) below. Narrower
+   phones override this again further down.
+
+   1080px, not 1023px: the newest iPad Pro ("iPad Pro 13") is 1032px wide in
+   portrait, and even the older 12.9" one is 1024px - both wider than a
+   max-width: 1023px cutoff, so they fell through to the desktop layout
+   while every smaller iPad (Mini 768, Air 820, Pro 11" 834) was already
+   caught correctly. 1080px leaves a bit of headroom above the widest iPad
+   while still safely under real laptop/desktop widths (1280px+). */
+@media (max-width: 1080px) {
+
+  .details-intro {
+    background-image: url("../../../assets/img/background/event_detais_page/event_background_pad_horizontal.png");
+  }
+
+  /* Tablet, landscape by default - its own crop and crop-anchor point,
+     measured the same way as the others. Portrait below overrides this
+     to the "pad vertical" crop instead. */
+  .details-banner-stage {
+    background-image: url("../../../assets/img/background/event_detais_page/event_background_commitee_pad_horizontal.png");
+    background-position: 50.1% 36.5%;
+  }
+
+  .details-banner {
+    left: 23.1%;
+    top: 21.6%;
+    width: 54%;
+    height: 29.7%;
+  }
+
+  .details-committee {
+    left: 79%;
+    right: 2%;
+    top: 20%;
+    bottom: 10%;
+  }
+
+  /* Tablet/phone: no strip beside the signboard to stand a vertical title
+     in - it becomes one horizontal line up in the sky above it. */
+  .details-committee-title {
+    left: 0;
+    right: 0;
+    top: 4%;
+    bottom: auto;
+
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .details-committee-title-zh,
+  .details-committee-title-en {
+    writing-mode: horizontal-tb;
+  }
+
+  .details-committee-title-zh {
+    font-size: 34px;
+    letter-spacing: 4px;
+  }
+
+  /* Narrow screens crop the photo to its middle, so the side-heavy desktop
+     gradient no longer lines up with the text - darken top-to-bottom
+     instead, heaviest behind the header. */
+  .details-sponsors-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.3) 30%,
+      rgba(0, 0, 0, 0.3) 70%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+
+  @media (orientation: portrait) {
+    .details-intro {
+      background-image: url("../../../assets/img/background/event_detais_page/event_background_pad_vertical.png");
+    }
+
+    /* The commitee artwork only has a portrait ("pad vertical") crop, not a
+       landscape one - swap to it, and to its own crop-anchor point, only
+       when the tablet is actually held in portrait. The signboard's blank
+       paper sits in a different spot in this crop, so both the anchor and
+       the photo's percentages below are measured fresh off this image. */
+    .details-banner-stage {
+      background-image: url("../../../assets/img/background/event_detais_page/event_background_commitee_pad_vertical.png");
+      background-position: 50.3% 42.6%;
+    }
+
+    .details-banner {
+      left: 15.6%;
+      top: 29.7%;
+      width: 69.4%;
+      height: 25.7%;
+    }
+
+    /* Portrait: no room beside the signboard - sit under it instead. */
+    .details-committee {
+      left: 14%;
+      right: 14%;
+      top: 62%;
+      bottom: 4%;
+    }
+  }
+
+}
+
+/* Phone: hero becomes a single card exactly one screen tall, names only */
+@media (max-width: 767px) {
+
+  .details-hero {
+    box-sizing: border-box;
+    height: calc(100vh - var(--nav-h, 0px));
+    height: calc(100svh - var(--nav-h, 0px));
+    padding: 16px;
+  }
+
+  .details-hero-card {
+    height: 100%;
+    min-height: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    align-items: flex-end;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .details-hero-names {
+    padding: 28px 24px;
+  }
+
+  .details-hero-name-zh {
+    font-size: 48px;
+  }
+
+  .details-hero-name-en {
+    font-size: 20px;
+  }
+
+  .details-status {
+    top: 18px;
+    right: 18px;
+    padding: 6px 14px;
+    font-size: 11px;
+  }
+
+  /* .details-screen's general phone rule (above, same breakpoint) switches
+     to height: auto so tall content can grow instead of being clipped -
+     but this screen has no other content to make room for, just the
+     backdrop photo, so (like .details-highlights-screen) it keeps the
+     fixed one-screen height instead: .details-banner-stage is
+     `position: absolute; inset: 0`, so it needs a definite height on this
+     parent to fill - an auto-height parent with only an absolutely
+     positioned child would collapse to 0 height. */
+  .details-screen.details-banner-screen {
+    height: calc(100vh - var(--nav-h, 0px));
+    height: calc(100svh - var(--nav-h, 0px));
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .details-sponsors-header {
+    order: 1;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .details-sponsors-tier-label .zh {
+    font-size: 18px;
+  }
+
+  /* Phone: everything stacks top-to-bottom - the section box dissolves so
+     its title and card become direct children of the screen's flex column,
+     letting the title move above the header: title, tier/intro, card. */
+  .details-sponsors-section {
+    display: contents;
+  }
+
+  .details-sponsors-title {
+    order: 0;
+    position: relative;
+    z-index: 2;
+
+    flex-direction: row;
+    align-items: baseline;
+    justify-self: auto;
+    gap: 8px;
+    padding: 0 16px 12px;
+  }
+
+  .details-sponsors-zh,
+  .details-sponsors-en {
+    writing-mode: horizontal-tb;
+  }
+
+  .details-sponsors-zh {
+    font-size: 26px;
+    letter-spacing: 4px;
+  }
+
+  .details-sponsors-en {
+    font-size: 12px;
+  }
+
+  /* Phone: the whole sponsors screen stays exactly one screen (like the
+     highlights wall) - the card centres in whatever height is left under
+     the title + header, and the logos size themselves to fit it. */
+  .details-screen.details-sponsors-screen {
+    height: calc(100vh - var(--nav-h, 0px));
+    height: calc(100svh - var(--nav-h, 0px));
+    min-height: 0;
+    overflow: hidden;
+    padding: 20px 0 16px;
+  }
+
+  .details-sponsors-main {
+    order: 2;
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    padding: 12px;
+  }
+
+  .details-sponsors-card {
+    padding: 22px 14px 18px;
+    gap: 14px;
+  }
+
+  .details-sponsors-card-corner {
+    width: 12px;
+    height: 12px;
+  }
+
+  .details-sponsors-thanks {
+    font-size: 15px;
+  }
+
+  .details-sponsors-thanks .en {
+    font-size: 11px;
+  }
+
+  /* Same fit-the-space sizing as desktop, with the phone's tighter
+     paddings / gaps / smaller name text plugged in. */
+  .details-sponsors {
+    --sp-gap-x: 12px;
+    --sp-gap-y: 14px;
+    --sp-name-h: 36px;
+    --sp-name-min: 72px;
+    --sp-chrome-x: 56px;
+    --sp-chrome-y: 150px;
+  }
+
+  .details-sponsor-item {
+    gap: 6px;
+  }
+
+  .details-sponsor-tile {
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  .details-sponsors-pager {
+    gap: 12px;
+  }
+
+  .details-sponsors-pager button {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .details-sponsors-pager button .en {
+    display: none;
+  }
+
+  .details-sponsors-pager-count {
+    font-size: 13px;
+  }
+
+  .details-sponsor-name {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .details-sponsor-name .en {
+    font-size: 9px;
+  }
+
+  .details-sponsors-tier-label .en {
+    font-size: 11px;
+  }
+
+  .details-sponsors-tier-side .zh {
+    font-size: 13px;
+  }
+
+  .details-sponsors-intro {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .details-sponsors-intro .en {
+    margin-top: 4px;
+    font-size: 9px;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .details-intro {
+    background-image: url("../../../assets/img/background/event_detais_page/event_background_mobile.png");
+  }
+
+  /* Same idea as the tablet-portrait swap above, but for the phone crop -
+     its own crop-anchor point and its own measured paper position. */
+  .details-banner-stage {
+    background-image: url("../../../assets/img/background/event_detais_page/event_background_commitee_mobile.png");
+    background-position: 49.4% 24.8%;
+  }
+
+  .details-banner {
+    left: 13.9%;
+    top: 14.8%;
+    width: 70.9%;
+    height: 19.9%;
+  }
+
+  /* Phone: the list is laid down on the street below the signboard - the
+     box becomes the "camera" (perspective) and the list is tilted back
+     around its bottom edge, so its top recedes into the distance like
+     the road does. Since it's the list itself that scrolls, swiping
+     slides the names along that tilted plane, as if across the ground. */
+  .details-committee {
+    --floor-tilt: 52deg;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    bottom: 0;
+    perspective: 420px;
+    perspective-origin: 50% 0%;
+  }
+
+  .details-committee-list {
+    padding: 40% 0 12px;
+    /* Names fade out as they recede into the distance. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 94%, transparent 100%);
+  }
+
+  .details-committee-item .zh {
+    font-size: 18px;
+  }
+
+  .details-committee-title {
+    top: 3%;
+    gap: 8px;
+  }
+
+  .details-committee-title-zh {
+    font-size: 26px;
+  }
+
+  .details-committee-title-en {
+    font-size: 12px;
+  }
+
+  .details-committee-item .en {
+    font-size: 11px;
+  }
+
+  .details-section {
+    margin-bottom: 44px;
+  }
+
+  /* Phone: poster on top, logo + slogan below (no longer side by side), so the block grows with its content */
+  .details-intro {
+    height: auto;
+    min-height: calc(100svh - var(--nav-h, 0px));
+    padding: 32px 20px;
+  }
+
+  .details-assets {
+    flex: none;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Desktop's "flex: 1 1 0" means "grow to fill the row's width" - stacked in a
+     column here, the same flex-basis: 0 instead means "start at 0 height", which
+     collapsed each card to nothing and let its centered content bleed over its
+     neighbor. Size each card to its own content instead. */
+  .details-asset-card {
+    flex: none;
+  }
+
+  .details-asset-placeholder {
+    flex: none;
+    aspect-ratio: 3 / 4;
+    height: auto;
+  }
+
+  /* Height was the driver on desktop (card stretched to the row's height); on
+     phone the card just hugs its content, so drive off width instead. */
+  .details-poster-card .poster-card-wrap {
+    width: 72%;
+    height: auto;
+  }
+
+  .details-logo-card .three-logo-mount {
+    width: min(100%, 240px);
+  }
+
+  /* The banner photo box scales down with the screen (it's a percentage of
+     the full-bleed stage), so its label needs to shrink to match instead
+     of staying a fixed 24px. */
+  .details-banner-text {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+}

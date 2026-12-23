@@ -1,0 +1,22 @@
+.clcs-page-return{position:sticky;top:var(--navbar-height);z-index:55;display:flex;justify-content:flex-start;padding:6px clamp(14px,3vw,38px);background:var(--clcs-paper);border-bottom:1px solid var(--clcs-line)}
+.clcs-page-return a{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:5px 12px;color:var(--clcs-ink);background:var(--neo-panel);border:1px solid var(--clcs-line);border-radius:8px;text-decoration:none;font-size:13px}
+.clcs-page-return a:hover,.clcs-page-return a:focus-visible{border-color:#b69355;box-shadow:0 0 0 2px #b6935533}
+.clcs-dashboard [id]{scroll-margin-top:calc(var(--navbar-height) + 70px)}
+.clcs-dashboard .clcs-section{position:relative}
+.clcs-home-focus:after{content:"";position:absolute;z-index:12;inset:-5px;border:2px solid #d3af62;border-radius:16px;pointer-events:none;animation:clcs-home-gold 1.45s ease-out both}
+@keyframes clcs-home-gold{0%{opacity:0;box-shadow:0 0 0 #d3af6200}30%{opacity:1;box-shadow:0 0 28px #e7b960a8}100%{opacity:0;box-shadow:0 0 0 #d3af6200}}
+.clcs-home-teaser{display:flex;align-items:center;gap:18px;min-height:120px;padding:18px;background:var(--neo-panel);color:var(--clcs-ink);border:1px solid var(--clcs-line);border-radius:14px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.clcs-home-teaser:hover,.clcs-home-teaser:focus-visible{border-color:#b08a4e;box-shadow:0 0 0 2px #d8af6445}
+.clcs-home-teaser>span:nth-child(2){flex:1;display:grid;gap:8px}.clcs-home-teaser strong{font-size:21px}.clcs-home-teaser small{color:var(--clcs-muted);font-size:14px;line-height:1.5}
+.clcs-home-teaser-icon,.clcs-home-teaser>img{width:84px;height:84px;flex:none;display:grid;place-items:center;object-fit:contain;border-radius:10px;background:var(--neo-soft);color:#946d32}
+@media(max-width:600px){.clcs-page-return{padding:4px 12px}.clcs-page-return a{min-height:34px;font-size:12px}.clcs-home-teaser{gap:12px;padding:12px}.clcs-home-teaser-icon,.clcs-home-teaser>img{width:64px;height:64px}.clcs-home-teaser strong{font-size:17px}.clcs-home-teaser small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.clcs-home-focus:after{animation:none;opacity:1}}
+/* A single full-width story is an open editorial row. Keep cards for event/product grids. */
+.clcs-dashboard .clcs-home-teaser{min-height:112px;background:transparent;border:0;border-block-end:1px solid var(--clcs-line);border-radius:0;padding:20px clamp(8px,2vw,20px);box-shadow:none;gap:clamp(16px,3vw,32px)}
+.clcs-dashboard .clcs-home-teaser:is(:hover,:focus-visible){border-color:var(--clcs-line);box-shadow:none;outline:1px solid var(--clcs-line);outline-offset:2px}
+.clcs-dashboard .clcs-home-teaser-icon,.clcs-dashboard .clcs-home-teaser>img{border-radius:18px}
+.clcs-dashboard .clcs-overview-about,.clcs-dashboard .clcs-overview-about:is(:hover,:focus-within),html[data-clcs-theme="dark"] .clcs-public-body .clcs-dashboard .clcs-overview-about{background:transparent!important;border:0!important;border-radius:22px;box-shadow:none!important}
+.clcs-dashboard .clcs-overview-about{padding:clamp(20px,3vw,40px);transition:outline-color .2s ease}
+@media(hover:hover) and (pointer:fine){.clcs-public-body .clcs-dashboard .clcs-overview-about:hover{outline:2px solid #c09b59;outline-offset:3px}}
+.clcs-public-body .clcs-team-bookmarks,.clcs-teams-hub .clcs-team-bookmarks{border:0;box-shadow:none;border-radius:22px}
+@media(max-width:600px){.clcs-dashboard .clcs-home-teaser{min-height:100px;padding:16px 8px;gap:12px}.clcs-dashboard .clcs-overview-about{padding:20px 8px}}

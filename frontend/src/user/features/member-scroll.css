@@ -1,0 +1,24 @@
+/* The existing transparent scroll artwork is the actual frame; only the parchment contents scroll. */
+.v11-modal.v11-scroll-modal,html[data-clcs-theme="dark"] .v11-modal.v11-scroll-modal{
+ --v11-panel:#f4ecd7;--v11-panel-solid:#f4ecd7;--v11-text:#29241e;--v11-line:#c5b894;--v11-row:#eae0c9;--v11-muted:#574c3d;--v11-ring-track:#d2c3a4;--v11-active:#3b3329;--v11-gold:#785923;
+ width:min(990px,calc(100vw - 24px));max-width:none;height:min(84dvh,800px);max-height:none;box-sizing:border-box;
+ padding:clamp(34px,5vh,52px) clamp(39px,7vw,87px);border:0;border-radius:20px;
+ background:transparent url('/personal_scroll.png') center/100% 100% no-repeat;color:#29241e;
+ overflow:hidden;box-shadow:0 28px 90px #17120a99,0 0 0 1px #d2c398;
+}
+.v11-scroll-modal::backdrop{background:#191714d5;backdrop-filter:blur(7px)}
+.v11-scroll-modal .v11-modal-body{height:100%;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aa9266 transparent;background:#f5eddd9c;border-radius:8px;padding:0 clamp(6px,1vw,16px) 22px}
+.v11-scroll-modal .v11-modal-body::-webkit-scrollbar{width:7px}.v11-scroll-modal .v11-modal-body::-webkit-scrollbar-thumb{background:#ad976e;border-radius:9px}
+.v11-scroll-modal .v11-modal-header{top:0;margin:0 0 20px;padding:12px 4px;background:#f5efdded;border:0;border-bottom:1px solid #c8b68e;box-shadow:0 10px 18px #f4ead6;backdrop-filter:blur(4px)}
+.v11-scroll-modal .v11-modal-header h2{font-size:clamp(20px,2.4vw,26px);color:#302820}.v11-scroll-modal .v11-close{background:#eee0bd;color:#302820;border:1px solid #ad996f;border-radius:50%;width:42px;height:42px}
+.v11-scroll-modal .v11-profile-header{padding:10px 0 20px;margin:10px 0 22px;border-bottom:1px solid #c7b896;min-width:0}
+.v11-scroll-modal .v11-profile-header h2{font-family:"MaShanZheng",serif;font-size:clamp(28px,4vw,42px);color:#25211c}
+.v11-scroll-modal .v11-profile-header p,.v11-scroll-modal .v11-profile-header small{color:#514738}
+.v11-scroll-modal .v11-profile-header .v14-tp{display:inline-block;width:max-content;max-width:100%;padding:5px 10px;background:#302b25;border-radius:4px;color:#f7ecd5;font-size:13px}
+.v11-scroll-modal .v11-profile-header .v11-avatar{background:#e8d9b8;color:#4f3d26;border:1px solid #a98c59}.v11-scroll-modal .v11-profile-score{color:#795a2c}
+.v11-scroll-modal .v11-profile-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.v11-scroll-modal .v11-profile-stats>div{background:#f0e6d1e5;border:1px solid #d3c4a5;border-radius:13px;min-width:0}
+.v11-scroll-modal .v11-tabs{background:#dfd0b1}.v11-scroll-modal .v11-tabs button.active{background:#3b3329;color:#fff6e7}.v11-scroll-modal .v11-history-heading h3{color:#302820}
+.v11-scroll-modal .v11-history-heading span,.v11-scroll-modal .v11-history>div>span:last-child{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.v11-scroll-modal[open]{animation:clcs-scroll-open .42s cubic-bezier(.16,.8,.3,1) both}@keyframes clcs-scroll-open{from{opacity:.25;transform:scaleX(.93) scaleY(.98)}to{opacity:1;transform:scale(1)}}}
+@media(max-width:650px){.v11-modal.v11-scroll-modal,html[data-clcs-theme="dark"] .v11-modal.v11-scroll-modal{width:calc(100vw - 12px);height:min(88dvh,900px);padding:clamp(30px,4.5vh,44px) clamp(21px,6vw,36px);border-radius:16px;background-size:100% 100%}.v11-scroll-modal .v11-modal-body{padding:0 3px 12px}.v11-scroll-modal .v11-modal-header{padding-block:5px 10px;margin-bottom:12px}.v11-scroll-modal .v11-profile-header{gap:6px;flex-wrap:wrap}.v11-scroll-modal .v11-profile-header h2{font-size:clamp(25px,7vw,33px)}.v11-scroll-modal .v11-profile-header .v11-avatar{width:45px;height:45px;font-size:24px}.v11-scroll-modal .v11-profile-score{margin-left:auto}.v11-scroll-modal .v11-profile-score strong{font-size:clamp(24px,7vw,32px)}.v11-scroll-modal .v11-profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.v11-scroll-modal .v11-profile-stats>div{padding:10px 3px}.v11-scroll-modal .v11-history-heading{flex-wrap:wrap}.v11-scroll-modal .v11-history>div{flex-wrap:wrap;align-items:start}.v11-scroll-modal .v11-history>div>span:first-child{flex:1 1 180px}.v11-scroll-modal .v11-tabs button{font-size:12px}}
+@media(max-width:390px){.v11-scroll-modal .v11-profile-header .v11-avatar{display:none}.v11-scroll-modal .v11-profile-header>div:nth-child(2){flex-basis:55%}.v11-scroll-modal .v11-profile-score{flex:0 0 auto}}

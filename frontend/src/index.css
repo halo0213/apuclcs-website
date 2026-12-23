@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ── Fonts used by the 荣誉榜 / 关于我们 pages (ported from the clcs reference project) ── */
+
+@font-face {
+  font-family: "Zihunfengmingshoushu";
+  src: url("./assets/fonts/Zihunfengmingshoushu.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "LXGW WenKai TC";
+  src: url("./assets/fonts/LXGWWenKaiTC-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "LXGW WenKai TC";
+  src: url("./assets/fonts/LXGWWenKaiTC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "LXGW WenKai TC";
+  src: url("./assets/fonts/LXGWWenKaiTC-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MaShanZheng";
+  src: url("./assets/fonts/MaShanZheng-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Quicksand";
+  src: url("./assets/fonts/Quicksand-VariableFont_wght.ttf") format("truetype-variations");
+  font-weight: 300 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Sekaiwo";
+  src: url("./assets/fonts/sekaiwo.regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-wenkai {
+  font-family: "LXGW WenKai TC", "Noto Serif TC", "Microsoft JhengHei", sans-serif;
+}
+
+.font-mashan {
+  font-family: "MaShanZheng", cursive;
+}
+
+/* ── About page: each section is at least one screen (below the navbar) and
+   the scroll snaps straight to the next one. Desktop sections are exactly one
+   screen; on phones a section taller than the screen keeps its height and
+   scrolls freely once its top is reached. ── */
+
+html.about-snap {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--navbar-height, 0px);
+}
+
+html.about-snap .snap-section {
+  scroll-snap-align: start;
+  min-height: calc(100dvh - var(--navbar-height, 4rem));
+  display: flex;
+  flex-direction: column;
+}
+
+html.about-snap .snap-section > * {
+  flex: 1 1 auto;
+}
+
+/* 理事会 keeps its natural height (taller than a screen). */
+html.about-snap .snap-tall {
+  scroll-snap-align: start;
+}
+
+html.about-snap .site-footer {
+  scroll-snap-align: end;
+}
+
+@media (min-width: 768px) {
+  html.about-snap .snap-section {
+    display: block;
+    height: calc(100vh - var(--navbar-height, 7.5rem));
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,86 @@
+/* A single continuous illustrated backdrop per destination page. */
+.clcs-public-body :is(.v15-events,.clcs-teams-hub,.merch-page,.clcs-features).clcs-page{
+  position:relative;isolation:isolate;max-width:none;width:100%;min-height:calc(100dvh - var(--navbar-height,80px));
+  padding-inline:max(16px,calc((100vw - 1200px)/2));background:transparent!important;
+}
+.clcs-public-body :is(.v15-events,.clcs-teams-hub,.merch-page,.clcs-features).clcs-page::before,
+.clcs-restored-about::before{
+  content:"";position:fixed;z-index:-1;inset:var(--navbar-height,80px) 0 0;
+  background-position:center center;background-size:cover;background-repeat:no-repeat;pointer-events:none;
+}
+.clcs-public-body .v15-events::before{background-image:linear-gradient(#f8f3e6b8,#f8f3e6ae),url('/great-wall-background.png')}
+.clcs-public-body .clcs-teams-hub::before{background-image:url('../../assets/img/background/home_page/team_background_web.png')}
+.clcs-public-body .merch-page::before{background-image:linear-gradient(#f8f4e58a,#f8f4e58a),url('/merch-plum-background.png')}
+.clcs-public-body .clcs-features::before{background-image:linear-gradient(#f4ecdc7d,#f4ecdc7d),url('/features-bamboo-background.png')}
+.clcs-public-body .clcs-teams-hub .clcs-team-bookmarks{min-height:calc(100dvh - var(--navbar-height,80px) - 70px);display:flex;flex-direction:column;justify-content:center;background:transparent!important;border-radius:0;overflow:visible;padding-block:34px}
+.clcs-restored-about{position:relative;isolation:isolate;background:transparent!important;min-height:100dvh}
+.clcs-restored-about::before{background-image:linear-gradient(#faf6edbd,#faf6edbd),url('/about-ink-background.png')}
+.clcs-restored-about .snap-section:has(iframe[title="CLCS Map Location"]){background:transparent}
+.clcs-restored-about .clcs-about-information{background:transparent!important}
+
+/* The first rank gets a distinct red dragon; the other two keep their ink beasts. */
+.v18-winner.rank-1 .v24-dragon{
+  background-image:url('/crimson-dragon.png');background-size:contain;background-position:center;
+  mix-blend-mode:normal;filter:none;opacity:.32;width:min(100%,305px);top:0;
+}
+.v18-platform strong,.v18-winner.rank-1 .v18-platform strong{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-size:clamp(28px,3vw,42px);line-height:1;text-shadow:0 3px 8px #0005}
+.v18-winner.rank-1 .v18-platform strong{font-size:clamp(38px,4vw,55px)}
+
+/* Product artwork is isolated from card and dialog surfaces in both themes. */
+.merch-card,.merch-product-dialog{background:#f7f1e5!important;color:#29241d!important}
+.merch-card-photo,.merch-detail-image{background:transparent!important}
+.merch-card-photo img,.merch-detail-image img{background:transparent!important}
+.merch-card-name p,.merch-detail-copy p,.merch-heading-en{color:#635b4d}
+
+/* Text, tabs and actions remain inside the parchment between the two rods. */
+.v11-modal.v11-scroll-modal,html[data-clcs-theme="dark"] .v11-modal.v11-scroll-modal{
+  background-image:url('/member-top-bottom-scroll.png');background-position:center;background-size:100% 100%;
+  padding:clamp(60px,9vh,86px) clamp(38px,7vw,85px);
+  border-radius:12px;box-shadow:0 26px 70px #15110d88;
+}
+.v11-scroll-modal .v11-modal-body{background:#fff4dcaa;max-height:100%;padding:0 clamp(5px,1vw,16px) 16px}
+.v11-scroll-modal .v11-modal-header{background:#f8edd6ea}
+
+/* Full-page artwork is painted on the page itself. The previous negative-z
+   pseudo element could disappear behind the public body's opaque paper. */
+.clcs-public-body .v15-events.clcs-page,
+.clcs-public-body .v15-event-detail.clcs-page,
+.clcs-public-body .event-details-page{
+  background:linear-gradient(#f8f3e6b8,#f8f3e6ae),url('/great-wall-background.png') center top / cover fixed!important;
+}
+.clcs-public-body .clcs-teams-hub.clcs-page,
+.clcs-public-body .clcs-sized-team{
+  background:url('../../assets/img/background/home_page/team_background_web.png') center top / cover fixed!important;
+}
+.clcs-public-body .clcs-sized-team{min-height:calc(100dvh - var(--navbar-height,80px))}
+.clcs-public-body .clcs-sized-team .v14-team-header{background:transparent!important}
+.clcs-public-body .clcs-sized-team .clcs-team-chapters{background:transparent!important}
+.clcs-public-body .merch-page.clcs-page{
+  background:linear-gradient(#f8f4e58a,#f8f4e58a),url('/merch-plum-background.png') center top / cover fixed!important;
+}
+.clcs-public-body .clcs-features.clcs-page{
+  background:linear-gradient(#f4ecdc7d,#f4ecdc7d),url('/features-bamboo-background.png') center top / cover fixed!important;
+}
+.clcs-public-body .clcs-restored-about{
+  background:linear-gradient(#faf6edbd,#faf6edbd),url('/about-ink-background.png') center top / cover fixed!important;
+}
+.clcs-public-body .clcs-restored-about :is(.clcs-legacy-hero,.clcs-legacy-advisor,.about-hero){background-color:transparent!important}
+/* The continuous artwork provides the scenery; its old pseudo layer is redundant. */
+.clcs-public-body :is(.v15-events,.v15-event-detail,.clcs-teams-hub,.merch-page,.clcs-features,.clcs-restored-about)::before{background-image:none!important}
+.clcs-public-body .v11-member-row>strong:first-child{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:clamp(20px,2vw,27px)}
+
+@media(max-width:650px){
+ .clcs-public-body :is(.clcs-teams-hub.clcs-page,.clcs-sized-team){background-image:url('../../assets/img/background/home_page/team_background_mobile.png')!important;background-position:center top!important}
+ .clcs-public-body :is(.v15-events.clcs-page,.v15-event-detail.clcs-page,.event-details-page,.clcs-teams-hub.clcs-page,.clcs-sized-team,.merch-page.clcs-page,.clcs-features.clcs-page,.clcs-restored-about){background-attachment:scroll!important}
+}
+@media(max-width:650px){
+  .clcs-public-body :is(.v15-events,.clcs-teams-hub,.merch-page,.clcs-features).clcs-page{padding-inline:14px}
+  .clcs-public-body :is(.v15-events,.clcs-teams-hub,.merch-page,.clcs-features).clcs-page::before,.clcs-restored-about::before{inset:var(--navbar-height,64px) 0 0;background-position:center top}
+  .clcs-public-body .clcs-teams-hub::before{background-image:url('../../assets/img/background/home_page/team_background_mobile.png')}
+  .v18-winner.rank-1 .v24-dragon{width:min(84%,280px);top:4px;opacity:.3}
+  .v18-platform strong{font-size:27px!important}.v18-winner.rank-1 .v18-platform strong{font-size:40px!important}
+  .v11-modal.v11-scroll-modal,html[data-clcs-theme="dark"] .v11-modal.v11-scroll-modal{
+    width:calc(100vw - 8px);height:min(91dvh,980px);padding:clamp(48px,7vh,72px) clamp(17px,4vw,30px);
+  }
+  .v11-scroll-modal .v11-modal-body{padding:0 4px 10px}
+}

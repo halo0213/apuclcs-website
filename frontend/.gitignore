@@ -1,8 +1,0 @@
-node_modules/
-dist/
-private/*
-!private/config.example.json
-*.local
-.env*
-.dist-prebuilt-*/
-dist-backup-*/
